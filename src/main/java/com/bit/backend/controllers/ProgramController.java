@@ -4,6 +4,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.ProgramDto;
 import com.bit.backend.services.ProgramServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,10 +21,21 @@ public class ProgramController {
     }
 
     @GetMapping("/program")
-    public ResponseEntity<ApiListResponse<ProgramDto>> getAllPrograms() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(programServiceI.getAllPrograms())
-        );
+    public ResponseEntity<ApiListResponse<ProgramDto>> getAllPrograms(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(programServiceI.getAllPrograms()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<ProgramDto> result = programServiceI.getProgramsPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/program/{id}")

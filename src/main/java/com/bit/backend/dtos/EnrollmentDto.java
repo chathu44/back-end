@@ -20,20 +20,34 @@ public class EnrollmentDto {
     public EnrollmentDto() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getEnrollmentCode() { return enrollmentCode; }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getEnrollmentCode() {
+        return enrollmentCode;
+    }
+
     public void setEnrollmentCode(String enrollmentCode) {
         this.enrollmentCode = enrollmentCode;
     }
 
-    public LocalDate getEnrollDate() { return enrollDate; }
+    public LocalDate getEnrollDate() {
+        return enrollDate;
+    }
+
     public void setEnrollDate(LocalDate enrollDate) {
         this.enrollDate = enrollDate;
     }
 
-    public LocalDate getStartDate() { return startDate; }
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
     public void setStartDate(LocalDate startDate) {
         this.startDate = startDate;
     }
@@ -46,8 +60,13 @@ public class EnrollmentDto {
         this.endDate = endDate;
     }
 
-    public ChildDto getChild() { return child; }
-    public void setChild(ChildDto child) { this.child = child; }
+    public ChildDto getChild() {
+        return child;
+    }
+
+    public void setChild(ChildDto child) {
+        this.child = child;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("child")
     public void setChildFromJson(JsonNode node) {
@@ -76,8 +95,13 @@ public class EnrollmentDto {
         }
     }
 
-    public ParentDto getParent() { return parent; }
-    public void setParent(ParentDto parent) { this.parent = parent; }
+    public ParentDto getParent() {
+        return parent;
+    }
+
+    public void setParent(ParentDto parent) {
+        this.parent = parent;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("parent")
     public void setParentFromJson(JsonNode node) {
@@ -106,8 +130,13 @@ public class EnrollmentDto {
         }
     }
 
-    public ProgramDto getProgram() { return program; }
-    public void setProgram(ProgramDto program) { this.program = program; }
+    public ProgramDto getProgram() {
+        return program;
+    }
+
+    public void setProgram(ProgramDto program) {
+        this.program = program;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("program")
     public void setProgramFromJson(JsonNode node) {
@@ -136,7 +165,10 @@ public class EnrollmentDto {
         }
     }
 
-    public ClassroomDto getClassroom() { return classroom; }
+    public ClassroomDto getClassroom() {
+        return classroom;
+    }
+
     public void setClassroom(ClassroomDto classroom) {
         this.classroom = classroom;
     }
@@ -168,8 +200,13 @@ public class EnrollmentDto {
         }
     }
 
-    public StatusDto getStatus() { return status; }
-    public void setStatus(StatusDto status) { this.status = status; }
+    public StatusDto getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusDto status) {
+        this.status = status;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("status")
     public void setStatusFromJson(JsonNode node) {

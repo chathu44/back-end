@@ -44,22 +44,75 @@ public class FeeInvoiceEntity extends AuditableEntity {
     public FeeInvoiceEntity() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getInvoiceCode() { return invoiceCode; }
-    public void setInvoiceCode(String invoiceCode) { this.invoiceCode = invoiceCode; }
-    public String getBillingMonth() { return billingMonth; }
-    public void setBillingMonth(String billingMonth) { this.billingMonth = billingMonth; }
-    public BigDecimal getAmount() { return amount; }
-    public void setAmount(BigDecimal amount) { this.amount = amount; }
-    public LocalDate getDueDate() { return dueDate; }
-    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
-    public ChildEntity getChild() { return child; }
-    public void setChild(ChildEntity child) { this.child = child; }
-    public EnrollmentEntity getEnrollment() { return enrollment; }
-    public void setEnrollment(EnrollmentEntity enrollment) { this.enrollment = enrollment; }
-    public ParentEntity getParent() { return parent; }
-    public void setParent(ParentEntity parent) { this.parent = parent; }
-    public StatusEntity getStatus() { return status; }
-    public void setStatus(StatusEntity status) { this.status = status; }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getInvoiceCode() {
+        return invoiceCode;
+    }
+
+    public void setInvoiceCode(String invoiceCode) {
+        this.invoiceCode = invoiceCode;
+    }
+
+    public String getBillingMonth() {
+        return billingMonth;
+    }
+
+    public void setBillingMonth(String billingMonth) {
+        this.billingMonth = billingMonth;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public ChildEntity getChild() {
+        return child;
+    }
+
+    public void setChild(ChildEntity child) {
+        this.child = child;
+    }
+
+    public EnrollmentEntity getEnrollment() {
+        return enrollment;
+    }
+
+    public void setEnrollment(EnrollmentEntity enrollment) {
+        this.enrollment = enrollment;
+    }
+
+    public ParentEntity getParent() {
+        return parent;
+    }
+
+    public void setParent(ParentEntity parent) {
+        this.parent = parent;
+    }
+
+    public StatusEntity getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusEntity status) {
+        this.status = status;
+    }
 }

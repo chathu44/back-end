@@ -1,6 +1,5 @@
 package com.bit.backend.dtos;
 
-import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.time.LocalDate;

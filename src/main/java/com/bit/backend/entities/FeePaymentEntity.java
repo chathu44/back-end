@@ -40,20 +40,67 @@ public class FeePaymentEntity extends AuditableEntity {
     public FeePaymentEntity() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public LocalDateTime getPaymentDate() { return paymentDate; }
-    public void setPaymentDate(LocalDateTime paymentDate) { this.paymentDate = paymentDate; }
-    public BigDecimal getAmount() { return amount; }
-    public void setAmount(BigDecimal amount) { this.amount = amount; }
-    public String getPaymentMethod() { return paymentMethod; }
-    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
-    public String getReferenceNo() { return referenceNo; }
-    public void setReferenceNo(String referenceNo) { this.referenceNo = referenceNo; }
-    public FeeInvoiceEntity getInvoice() { return invoice; }
-    public void setInvoice(FeeInvoiceEntity invoice) { this.invoice = invoice; }
-    public StaffEntity getReceivedBy() { return receivedBy; }
-    public void setReceivedBy(StaffEntity receivedBy) { this.receivedBy = receivedBy; }
-    public StatusEntity getStatus() { return status; }
-    public void setStatus(StatusEntity status) { this.status = status; }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(LocalDateTime paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public String getReferenceNo() {
+        return referenceNo;
+    }
+
+    public void setReferenceNo(String referenceNo) {
+        this.referenceNo = referenceNo;
+    }
+
+    public FeeInvoiceEntity getInvoice() {
+        return invoice;
+    }
+
+    public void setInvoice(FeeInvoiceEntity invoice) {
+        this.invoice = invoice;
+    }
+
+    public StaffEntity getReceivedBy() {
+        return receivedBy;
+    }
+
+    public void setReceivedBy(StaffEntity receivedBy) {
+        this.receivedBy = receivedBy;
+    }
+
+    public StatusEntity getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusEntity status) {
+        this.status = status;
+    }
 }

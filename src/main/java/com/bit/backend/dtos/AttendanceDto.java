@@ -22,25 +22,42 @@ public class AttendanceDto {
     public AttendanceDto() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public LocalDate getAttendanceDate() { return attendanceDate; }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getAttendanceDate() {
+        return attendanceDate;
+    }
+
     public void setAttendanceDate(LocalDate attendanceDate) {
         this.attendanceDate = attendanceDate;
     }
 
-    public LocalDateTime getCheckInTime() { return checkInTime; }
+    public LocalDateTime getCheckInTime() {
+        return checkInTime;
+    }
+
     public void setCheckInTime(LocalDateTime checkInTime) {
         this.checkInTime = checkInTime;
     }
 
-    public LocalDateTime getCheckOutTime() { return checkOutTime; }
+    public LocalDateTime getCheckOutTime() {
+        return checkOutTime;
+    }
+
     public void setCheckOutTime(LocalDateTime checkOutTime) {
         this.checkOutTime = checkOutTime;
     }
 
-    public StaffDto getCheckedInBy() { return checkedInBy; }
+    public StaffDto getCheckedInBy() {
+        return checkedInBy;
+    }
+
     public void setCheckedInBy(StaffDto checkedInBy) {
         this.checkedInBy = checkedInBy;
     }
@@ -72,7 +89,10 @@ public class AttendanceDto {
         }
     }
 
-    public StaffDto getCheckedOutBy() { return checkedOutBy; }
+    public StaffDto getCheckedOutBy() {
+        return checkedOutBy;
+    }
+
     public void setCheckedOutBy(StaffDto checkedOutBy) {
         this.checkedOutBy = checkedOutBy;
     }
@@ -104,16 +124,29 @@ public class AttendanceDto {
         }
     }
 
-    public String getPickupPerson() { return pickupPerson; }
+    public String getPickupPerson() {
+        return pickupPerson;
+    }
+
     public void setPickupPerson(String pickupPerson) {
         this.pickupPerson = pickupPerson;
     }
 
-    public String getNotes() { return notes; }
-    public void setNotes(String notes) { this.notes = notes; }
+    public String getNotes() {
+        return notes;
+    }
 
-    public ChildDto getChild() { return child; }
-    public void setChild(ChildDto child) { this.child = child; }
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public ChildDto getChild() {
+        return child;
+    }
+
+    public void setChild(ChildDto child) {
+        this.child = child;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("child")
     public void setChildFromJson(JsonNode node) {
@@ -142,7 +175,10 @@ public class AttendanceDto {
         }
     }
 
-    public ClassroomDto getClassroom() { return classroom; }
+    public ClassroomDto getClassroom() {
+        return classroom;
+    }
+
     public void setClassroom(ClassroomDto classroom) {
         this.classroom = classroom;
     }
@@ -174,8 +210,13 @@ public class AttendanceDto {
         }
     }
 
-    public StatusDto getStatus() { return status; }
-    public void setStatus(StatusDto status) { this.status = status; }
+    public StatusDto getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusDto status) {
+        this.status = status;
+    }
 
     @com.fasterxml.jackson.annotation.JsonSetter("status")
     public void setStatusFromJson(JsonNode node) {

@@ -10,6 +10,10 @@ import com.bit.backend.repositories.AdminRepository;
 import com.bit.backend.repositories.StatusRepository;
 import com.bit.backend.repositories.UserRepository;
 import com.bit.backend.services.AdminServiceI;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,6 +59,18 @@ public class AdminServiceImpl implements AdminServiceI {
     @Override
     public List<AdminDto> getAllAdmins() {
         return adminMapper.toAdminDtoList(adminRepository.findAll());
+    }
+
+    @Override
+    public Page<AdminDto> getAdminsPage(int page, int size) {
+        int safePage = Math.max(page, 0);
+        int safeSize = size < 1 ? 5 : Math.min(size, 50);
+        Pageable pageable = PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(Sort.Direction.DESC, "id")
+        );
+        return adminRepository.findAll(pageable).map(adminMapper::toAdminDto);
     }
 
     @Override

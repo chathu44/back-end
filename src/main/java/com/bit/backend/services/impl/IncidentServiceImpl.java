@@ -1,15 +1,22 @@
 package com.bit.backend.services.impl;
 
+
 import com.bit.backend.dtos.IncidentDto;
 import com.bit.backend.entities.*;
 import com.bit.backend.exceptions.AppException;
 import com.bit.backend.mappers.IncidentMapper;
 import com.bit.backend.repositories.*;
 import com.bit.backend.services.IncidentServiceI;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -36,9 +43,42 @@ public class IncidentServiceImpl implements IncidentServiceI {
         this.incidentMapper = incidentMapper;
     }
 
+    private static AppException invalid(String message) {
+        return new AppException(message, HttpStatus.BAD_REQUEST);
+    }
+
+    private static String requiredText(String value, int min, int max, String label) {
+        String text = value == null ? "" : value.trim();
+        if (text.length() < min || text.length() > max) {
+            throw invalid(label + " must contain " + min + " to " + max + " characters.");
+        }
+        return text;
+    }
+
+    private static String optionalText(String value, int max, String label) {
+        String text = value == null ? "" : value.trim();
+        if (text.length() > max) {
+            throw invalid(label + " cannot exceed " + max + " characters.");
+        }
+        return text;
+    }
+
+    private static void notFuture(LocalDate value, String label) {
+        if (value != null && value.isAfter(LocalDate.now())) {
+            throw invalid(label + " cannot be in the future.");
+        }
+    }
+
+    private static void notFuture(LocalDateTime value, String label) {
+        if (value != null && value.isAfter(LocalDateTime.now())) {
+            throw invalid(label + " cannot be in the future.");
+        }
+    }
+
     @Override
     @Transactional
     public IncidentDto addIncident(IncidentDto incidentDto) {
+        validateIncident(incidentDto);
         IncidentEntity entity = incidentMapper.toIncidentEntity(incidentDto);
         entity.setId(null);
         entity.setChild(resolveChild(incidentDto));
@@ -62,6 +102,18 @@ public class IncidentServiceImpl implements IncidentServiceI {
     }
 
     @Override
+    public Page<IncidentDto> getIncidentsPage(int page, int size) {
+        int safePage = Math.max(page, 0);
+        int safeSize = size < 1 ? 5 : Math.min(size, 50);
+        Pageable pageable = PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(Sort.Direction.DESC, "id")
+        );
+        return incidentRepository.findAll(pageable).map(incidentMapper::toIncidentDto);
+    }
+
+    @Override
     public IncidentDto getIncidentById(long id) {
         IncidentEntity entity = incidentRepository.findById(id)
                 .orElseThrow(() -> new AppException(
@@ -74,6 +126,7 @@ public class IncidentServiceImpl implements IncidentServiceI {
     @Override
     @Transactional
     public IncidentDto updateIncident(long id, IncidentDto incidentDto) {
+        validateIncident(incidentDto);
         IncidentEntity existing = incidentRepository.findById(id)
                 .orElseThrow(() -> new AppException(
                         "Incident not found", HttpStatus.NOT_FOUND
@@ -109,6 +162,18 @@ public class IncidentServiceImpl implements IncidentServiceI {
         incidentRepository.delete(existing);
 
         return dto;
+    }
+
+    private void validateIncident(IncidentDto dto) {
+        if (dto.getIncidentDate() == null) {
+            throw new AppException("Incident date and time are required.", HttpStatus.BAD_REQUEST);
+        }
+        notFuture(dto.getIncidentDate(), "Incident date and time");
+        dto.setIncidentType(requiredText(dto.getIncidentType(), 2, 50, "Incident type"));
+        dto.setDescription(requiredText(dto.getDescription(), 5, 2000, "Incident description"));
+        dto.setActionTaken(optionalText(dto.getActionTaken(), 2000, "Action taken"));
+        dto.setIncidentCode(optionalText(dto.getIncidentCode(), 50, "Incident code"));
+        if (dto.getParentNotified() == null) dto.setParentNotified(false);
     }
 
     private ChildEntity resolveChild(IncidentDto dto) {
@@ -154,4 +219,5 @@ public class IncidentServiceImpl implements IncidentServiceI {
                         "Status not found", HttpStatus.BAD_REQUEST
                 ));
     }
+
 }

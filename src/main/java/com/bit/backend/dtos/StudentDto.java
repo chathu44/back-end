@@ -61,9 +61,6 @@ public class StudentDto {
         this.status = status;
     }
 
-    /**
-     * Frontend sometimes sends status as id ("1") and sometimes as { id, name }.
-     */
     @com.fasterxml.jackson.annotation.JsonSetter("status")
     public void setStatusFromJson(JsonNode node) {
         if (node == null || node.isNull()) {

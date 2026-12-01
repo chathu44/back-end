@@ -2,7 +2,13 @@ package com.bit.backend.dtos;
 
 public class PrivilegeGroupDto {
 
-    public PrivilegeGroupDto() {}
+    int status;
+    private Long id;
+    private String groupName;
+    private String groupDescription;
+
+    public PrivilegeGroupDto() {
+    }
 
     public PrivilegeGroupDto(Long id, String groupName, String groupDescription, int status) {
         this.id = id;
@@ -10,11 +16,6 @@ public class PrivilegeGroupDto {
         this.groupDescription = groupDescription;
         this.status = status;
     }
-
-    private Long id;
-    private String groupName;
-    private String groupDescription;
-    int status;
 
     public Long getId() {
         return id;

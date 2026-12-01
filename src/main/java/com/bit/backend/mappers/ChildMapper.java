@@ -15,9 +15,11 @@ import java.util.List;
 @Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
 public interface ChildMapper {
     ParentDto toParentDto(ParentEntity entity);
+
     StatusDto toStatusDto(StatusEntity entity);
 
     List<ParentDto> toParentDtoList(List<ParentEntity> entities);
+
     List<StatusDto> toStatusDtoList(List<StatusEntity> entities);
 
     @Mapping(target = "parent", source = "parent")

@@ -7,5 +7,6 @@ import java.util.Optional;
 
 public interface QualificationRepository extends JpaRepository<QualificationEntity, Long> {
     boolean existsByQualificationNameIgnoreCase(String qualificationName);
+
     Optional<QualificationEntity> findByQualificationNameIgnoreCase(String qualificationName);
 }

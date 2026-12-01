@@ -4,9 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
 
-/**
- * Matches the previous institute API envelope: { "data": { "dataList": [...] } }
- */
 public class ApiListResponse<T> {
     private ApiData<T> data;
 

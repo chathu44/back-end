@@ -12,10 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -54,28 +51,43 @@ public class PrivilegeService implements PrivilegeServiceI {
                 ? systemPrivilegeListDto.getTargetPrivileges()
                 : Collections.emptyList();
 
-        List<Privilege> toSave = new ArrayList<>();
-
-        for (SystemPrivilegeDto dto : source) {
-            Optional<Privilege> privilege = privilegeRepository.findByAuthId(dto.getId());
-            if (privilege.isEmpty()) {
-                continue;
-            }
-            privilege.get().setAssigned(0);
-            toSave.add(privilege.get());
+        Set<Integer> sourceIds = validatedPrivilegeIds(source, "Available");
+        Set<Integer> targetIds = validatedPrivilegeIds(target, "Assigned");
+        Set<Integer> overlap = new HashSet<>(sourceIds);
+        overlap.retainAll(targetIds);
+        if (!overlap.isEmpty()) {
+            throw new AppException("A privilege cannot be both available and assigned.", HttpStatus.BAD_REQUEST);
         }
 
-        for (SystemPrivilegeDto dto : target) {
-            Optional<Privilege> privilege = privilegeRepository.findByAuthId(dto.getId());
-            if (privilege.isEmpty()) {
-                continue;
-            }
-            privilege.get().setAssigned(1);
-            toSave.add(privilege.get());
+        List<Privilege> toSave = new ArrayList<>();
+        for (Integer id : sourceIds) {
+            Privilege privilege = privilegeRepository.findByAuthId(id)
+                    .orElseThrow(() -> new AppException("Unknown privilege ID: " + id, HttpStatus.BAD_REQUEST));
+            privilege.setAssigned(0);
+            toSave.add(privilege);
+        }
+        for (Integer id : targetIds) {
+            Privilege privilege = privilegeRepository.findByAuthId(id)
+                    .orElseThrow(() -> new AppException("Unknown privilege ID: " + id, HttpStatus.BAD_REQUEST));
+            privilege.setAssigned(1);
+            toSave.add(privilege);
         }
 
         privilegeRepository.saveAll(toSave);
         return getSystemPrivileges();
+    }
+
+    private Set<Integer> validatedPrivilegeIds(List<SystemPrivilegeDto> privileges, String label) {
+        Set<Integer> ids = new HashSet<>();
+        for (SystemPrivilegeDto dto : privileges) {
+            if (dto == null || dto.getId() <= 0) {
+                throw new AppException(label + " privileges must contain valid IDs.", HttpStatus.BAD_REQUEST);
+            }
+            if (!ids.add(dto.getId())) {
+                throw new AppException(label + " privileges contain a duplicate ID.", HttpStatus.BAD_REQUEST);
+            }
+        }
+        return ids;
     }
 
     private List<SystemPrivilegeDto> mapTuples(List<Tuple> tuples) {

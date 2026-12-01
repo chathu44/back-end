@@ -1,6 +1,8 @@
 package com.bit.backend.repositories;
 
 import com.bit.backend.entities.PrivilegeGroup;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -17,4 +19,10 @@ public interface PrivilegeGroupRepository extends JpaRepository<PrivilegeGroup, 
 
     @Query(nativeQuery = true, value = "SELECT * FROM auth_groups WHERE group_name = :name AND status = 1")
     List<PrivilegeGroup> findByGroupNameAndStatus(@Param("name") String name);
+
+    Page<PrivilegeGroup> findByStatus(int status, Pageable pageable);
+
+    boolean existsByGroupNameIgnoreCaseAndStatus(String groupName, int status);
+
+    boolean existsByGroupNameIgnoreCaseAndStatusAndIdNot(String groupName, int status, Long id);
 }

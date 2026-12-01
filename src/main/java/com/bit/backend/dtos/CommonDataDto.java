@@ -1,6 +1,9 @@
 package com.bit.backend.dtos;
 
 public class CommonDataDto {
+    private Long id;
+    private String description;
+
     public CommonDataDto() {
     }
 
@@ -8,9 +11,6 @@ public class CommonDataDto {
         this.id = id;
         this.description = description;
     }
-
-    private Long id;
-    private String description;
 
     public Long getId() {
         return id;
