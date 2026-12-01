@@ -1,13 +1,8 @@
-
 package com.bit.backend.services.impl;
 
 import com.bit.backend.dtos.CommonDataDto;
 import com.bit.backend.dtos.CommonDataListDto;
-import com.bit.backend.entities.Privilege;
-import com.bit.backend.entities.PrivilegeGroup;
-import com.bit.backend.entities.PrivilegeGroupAuth;
-import com.bit.backend.entities.PrivilegeGroupUser;
-import com.bit.backend.entities.UserEntity;
+import com.bit.backend.entities.*;
 import com.bit.backend.repositories.CommonDataRepository;
 import com.bit.backend.repositories.PrivilegeGroupAuthRepository;
 import com.bit.backend.repositories.PrivilegeGroupUserRepository;
@@ -68,7 +63,6 @@ public class CommonDataService implements CommonDataServiceI {
         List<CommonDataDto> removed =
                 nullSafe(commonDataListDto.getRemovedData());
 
-        // Remove privileges from the group.
         for (CommonDataDto dto : removed) {
             if (dto.getId() == null) {
                 continue;
@@ -82,7 +76,6 @@ public class CommonDataService implements CommonDataServiceI {
                     .ifPresent(privilegeGroupAuthRepository::delete);
         }
 
-        // Add privileges to the group.
         for (CommonDataDto dto : added) {
             if (dto.getId() == null) {
                 continue;
@@ -107,7 +100,6 @@ public class CommonDataService implements CommonDataServiceI {
                 );
             }
 
-            // The DTO ID is assumed to contain Privilege.authId.
             Privilege privilege = entityManager.createQuery(
                             "SELECT p FROM Privilege p WHERE p.authId = :authId",
                             Privilege.class
@@ -155,7 +147,6 @@ public class CommonDataService implements CommonDataServiceI {
         List<CommonDataDto> removed =
                 nullSafe(commonDataListDto.getRemovedData());
 
-        // Remove users from the group.
         for (CommonDataDto dto : removed) {
             if (dto.getId() == null) {
                 continue;
@@ -169,7 +160,6 @@ public class CommonDataService implements CommonDataServiceI {
                     .ifPresent(privilegeGroupUserRepository::delete);
         }
 
-        // Add users to the group.
         for (CommonDataDto dto : added) {
             if (dto.getId() == null) {
                 continue;

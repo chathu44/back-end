@@ -28,14 +28,43 @@ public class MealPlanEntity extends AuditableEntity {
     public MealPlanEntity() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public LocalDate getMealDate() { return mealDate; }
-    public void setMealDate(LocalDate mealDate) { this.mealDate = mealDate; }
-    public String getMealType() { return mealType; }
-    public void setMealType(String mealType) { this.mealType = mealType; }
-    public String getMenuItems() { return menuItems; }
-    public void setMenuItems(String menuItems) { this.menuItems = menuItems; }
-    public ClassroomEntity getClassroom() { return classroom; }
-    public void setClassroom(ClassroomEntity classroom) { this.classroom = classroom; }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getMealDate() {
+        return mealDate;
+    }
+
+    public void setMealDate(LocalDate mealDate) {
+        this.mealDate = mealDate;
+    }
+
+    public String getMealType() {
+        return mealType;
+    }
+
+    public void setMealType(String mealType) {
+        this.mealType = mealType;
+    }
+
+    public String getMenuItems() {
+        return menuItems;
+    }
+
+    public void setMenuItems(String menuItems) {
+        this.menuItems = menuItems;
+    }
+
+    public ClassroomEntity getClassroom() {
+        return classroom;
+    }
+
+    public void setClassroom(ClassroomEntity classroom) {
+        this.classroom = classroom;
+    }
 }

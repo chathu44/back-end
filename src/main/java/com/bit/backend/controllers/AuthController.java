@@ -64,10 +64,6 @@ public class AuthController {
         return ResponseEntity.created(URI.create("/users/" + user.getId())).body(user);
     }
 
-    /**
-     * Returns privilege (auth) IDs for the given user.
-     * Students may only request their own auth IDs unless calling for themselves.
-     */
     @GetMapping("/get-auth-ids/{id}")
     public ResponseEntity<List<Integer>> getAuthDetails(@PathVariable long id, Authentication authentication) {
         UserDto currentUser = (UserDto) authentication.getPrincipal();

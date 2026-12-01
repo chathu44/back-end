@@ -1,5 +1,6 @@
 package com.bit.backend.services.impl;
 
+
 import com.bit.backend.dtos.ProgramDto;
 import com.bit.backend.entities.ProgramEntity;
 import com.bit.backend.entities.StatusEntity;
@@ -9,9 +10,14 @@ import com.bit.backend.repositories.ProgramRepository;
 import com.bit.backend.repositories.StatusRepository;
 import com.bit.backend.services.ProgramServiceI;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -30,9 +36,38 @@ public class ProgramServiceImpl implements ProgramServiceI {
         this.programMapper = programMapper;
     }
 
+    private static AppException invalid(String message) {
+        return new AppException(message, HttpStatus.BAD_REQUEST);
+    }
+
+    private static String requiredText(String value, int min, int max, String label) {
+        String text = value == null ? "" : value.trim();
+        if (text.length() < min || text.length() > max) {
+            throw invalid(label + " must contain " + min + " to " + max + " characters.");
+        }
+        return text;
+    }
+
+    private static String optionalText(String value, int max, String label) {
+        String text = value == null ? "" : value.trim();
+        if (text.length() > max) {
+            throw invalid(label + " cannot exceed " + max + " characters.");
+        }
+        return text;
+    }
+
+    private static void optionalMoney(BigDecimal value, String label) {
+        if (value == null) return;
+        BigDecimal normalized = value.stripTrailingZeros();
+        if (value.signum() < 0 || normalized.scale() > 2 || normalized.precision() - normalized.scale() > 8) {
+            throw invalid(label + " must be non-negative and fit the supported amount format (maximum 2 decimal places).");
+        }
+    }
+
     @Override
     @Transactional
     public ProgramDto addProgram(ProgramDto programDto) {
+        validateProgram(programDto);
         StatusEntity status = resolveStatus(programDto);
 
         ProgramEntity entity = programMapper.toProgramEntity(programDto);
@@ -59,6 +94,18 @@ public class ProgramServiceImpl implements ProgramServiceI {
     }
 
     @Override
+    public Page<ProgramDto> getProgramsPage(int page, int size) {
+        int safePage = Math.max(page, 0);
+        int safeSize = size < 1 ? 5 : Math.min(size, 50);
+        Pageable pageable = PageRequest.of(
+                safePage,
+                safeSize,
+                Sort.by(Sort.Direction.DESC, "id")
+        );
+        return programRepository.findAll(pageable).map(programMapper::toProgramDto);
+    }
+
+    @Override
     public ProgramDto getProgramById(long id) {
         ProgramEntity entity = programRepository.findById(id)
                 .orElseThrow(() -> new AppException(
@@ -72,6 +119,7 @@ public class ProgramServiceImpl implements ProgramServiceI {
     @Override
     @Transactional
     public ProgramDto updateProgram(long id, ProgramDto programDto) {
+        validateProgram(programDto);
         ProgramEntity existing = programRepository.findById(id)
                 .orElseThrow(() -> new AppException(
                         "Program not found",
@@ -113,6 +161,19 @@ public class ProgramServiceImpl implements ProgramServiceI {
         return dto;
     }
 
+    private void validateProgram(ProgramDto dto) {
+        dto.setProgramName(requiredText(dto.getProgramName(), 2, 100, "Program name"));
+        dto.setDescription(optionalText(dto.getDescription(), 255, "Program description"));
+        dto.setProgramCode(optionalText(dto.getProgramCode(), 50, "Program code"));
+        optionalMoney(dto.getMonthlyFee(), "Monthly fee");
+        if ((dto.getSessionStart() == null) != (dto.getSessionEnd() == null)) {
+            throw new AppException("Enter both session start and end times, or leave both blank.", HttpStatus.BAD_REQUEST);
+        }
+        if (dto.getSessionStart() != null && !dto.getSessionEnd().isAfter(dto.getSessionStart())) {
+            throw new AppException("Session end time must be later than session start time.", HttpStatus.BAD_REQUEST);
+        }
+    }
+
     private StatusEntity resolveStatus(ProgramDto programDto) {
         if (programDto.getStatus() == null
                 || programDto.getStatus().getId() == null) {
@@ -128,4 +189,5 @@ public class ProgramServiceImpl implements ProgramServiceI {
                         HttpStatus.BAD_REQUEST
                 ));
     }
+
 }

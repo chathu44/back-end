@@ -82,7 +82,6 @@ public class ChildPhotoStorageService {
             );
         }
 
-        // Generate a unique filename to avoid overwriting another child's photo.
         String savedFilename = UUID.randomUUID() + extension;
 
         try {
@@ -107,7 +106,6 @@ public class ChildPhotoStorageService {
                 );
             }
 
-            // Save this relative URL in ChildEntity.photoUrl.
             return "/uploads/children/" + savedFilename;
 
         } catch (IOException exception) {

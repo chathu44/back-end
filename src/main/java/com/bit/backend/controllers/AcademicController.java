@@ -28,8 +28,6 @@ public class AcademicController {
         this.qualificationServiceI = qualificationServiceI;
     }
 
-    // -------- Course --------
-
     @GetMapping("/course")
     public ResponseEntity<ApiListResponse<CourseDto>> getAllCourses() {
         return ResponseEntity.ok(ApiListResponse.of(courseServiceI.getAllCourses()));
@@ -58,8 +56,6 @@ public class AcademicController {
     public ResponseEntity<ApiListResponse<CourseDto>> deleteCourse(@PathVariable long id) {
         return ResponseEntity.ok(ApiListResponse.ofOne(courseServiceI.deleteCourse(id)));
     }
-
-    // -------- Qualification --------
 
     @GetMapping("/qualification")
     public ResponseEntity<ApiListResponse<QualificationDto>> getAllQualifications() {
@@ -91,8 +87,6 @@ public class AcademicController {
     public ResponseEntity<ApiListResponse<QualificationDto>> deleteQualification(@PathVariable long id) {
         return ResponseEntity.ok(ApiListResponse.ofOne(qualificationServiceI.deleteQualification(id)));
     }
-
-    // -------- Teacher --------
 
     @GetMapping("/teacher")
     public ResponseEntity<ApiListResponse<TeacherDto>> getAllTeachers() {

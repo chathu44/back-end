@@ -1,4 +1,4 @@
 package com.bit.backend.dtos;
 
-public record ErrorDto (String message){
+public record ErrorDto(String message) {
 }

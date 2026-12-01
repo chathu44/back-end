@@ -6,19 +6,18 @@ import jakarta.persistence.*;
 @Table(name = "auth_group_users")
 public class PrivilegeGroupUser extends AuditableEntity {
 
-    public PrivilegeGroupUser() {}
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "auth_group_id", nullable = false)
     private PrivilegeGroup authGroupId;
-
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id", nullable = false)
     private UserEntity userId;
+
+    public PrivilegeGroupUser() {
+    }
 
     public long getId() {
         return id;

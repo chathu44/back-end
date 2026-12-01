@@ -6,6 +6,18 @@ import jakarta.persistence.*;
 @Table(name = "app_user")
 public class UserEntity extends AuditableEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name = "first_name", nullable = false, length = 100)
+    private String firstName;
+    @Column(name = "last_name", nullable = false, length = 100)
+    private String lastName;
+    @Column(name = "login", nullable = false, length = 100, unique = true)
+    private String login;
+    @Column(nullable = false, length = 225)
+    private String password;
+
     public UserEntity() {
     }
 
@@ -16,22 +28,6 @@ public class UserEntity extends AuditableEntity {
         this.login = login;
         this.password = password;
     }
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(name = "first_name", nullable = false, length = 100)
-    private String firstName;
-
-    @Column(name = "last_name", nullable = false, length = 100)
-    private String lastName;
-
-    @Column(name = "login", nullable = false, length = 100, unique = true)
-    private String login;
-
-    @Column(nullable = false, length = 225)
-    private String password;
 
     public Long getId() {
         return id;

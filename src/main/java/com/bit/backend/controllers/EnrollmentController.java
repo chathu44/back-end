@@ -3,6 +3,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.EnrollmentDto;
 import com.bit.backend.services.EnrollmentServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,10 +20,21 @@ public class EnrollmentController {
     }
 
     @GetMapping("/enrollment")
-    public ResponseEntity<ApiListResponse<EnrollmentDto>> getAllEnrollments() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(enrollmentServiceI.getAllEnrollments())
-        );
+    public ResponseEntity<ApiListResponse<EnrollmentDto>> getAllEnrollments(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(enrollmentServiceI.getAllEnrollments()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<EnrollmentDto> result = enrollmentServiceI.getEnrollmentsPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/enrollment/{id}")

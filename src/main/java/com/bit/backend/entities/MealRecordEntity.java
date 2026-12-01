@@ -35,18 +35,59 @@ public class MealRecordEntity extends AuditableEntity {
     public MealRecordEntity() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public LocalDate getMealDate() { return mealDate; }
-    public void setMealDate(LocalDate mealDate) { this.mealDate = mealDate; }
-    public String getMealType() { return mealType; }
-    public void setMealType(String mealType) { this.mealType = mealType; }
-    public Boolean getAteMeal() { return ateMeal; }
-    public void setAteMeal(Boolean ateMeal) { this.ateMeal = ateMeal; }
-    public String getNotes() { return notes; }
-    public void setNotes(String notes) { this.notes = notes; }
-    public ChildEntity getChild() { return child; }
-    public void setChild(ChildEntity child) { this.child = child; }
-    public MealPlanEntity getMealPlan() { return mealPlan; }
-    public void setMealPlan(MealPlanEntity mealPlan) { this.mealPlan = mealPlan; }
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getMealDate() {
+        return mealDate;
+    }
+
+    public void setMealDate(LocalDate mealDate) {
+        this.mealDate = mealDate;
+    }
+
+    public String getMealType() {
+        return mealType;
+    }
+
+    public void setMealType(String mealType) {
+        this.mealType = mealType;
+    }
+
+    public Boolean getAteMeal() {
+        return ateMeal;
+    }
+
+    public void setAteMeal(Boolean ateMeal) {
+        this.ateMeal = ateMeal;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public ChildEntity getChild() {
+        return child;
+    }
+
+    public void setChild(ChildEntity child) {
+        this.child = child;
+    }
+
+    public MealPlanEntity getMealPlan() {
+        return mealPlan;
+    }
+
+    public void setMealPlan(MealPlanEntity mealPlan) {
+        this.mealPlan = mealPlan;
+    }
 }

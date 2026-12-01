@@ -10,6 +10,8 @@ import java.util.List;
 @Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
 public interface PrivilegeGroupMapper {
     PrivilegeGroupDto toPrivilegeGroupDto(PrivilegeGroup privilegeGroup);
+
     PrivilegeGroup toPrivilegeGroup(PrivilegeGroupDto privilegeGroupDto);
+
     List<PrivilegeGroupDto> toPrivilegeGroupList(List<PrivilegeGroup> privilegeGroups);
 }

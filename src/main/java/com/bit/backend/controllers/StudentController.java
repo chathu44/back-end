@@ -73,10 +73,6 @@ public class StudentController {
         return ResponseEntity.ok(ApiListResponse.ofOne(studentServiceI.deleteStudent(id)));
     }
 
-    /**
-     * Used by Class Registration grid filter.
-     * Returns empty list until course-enrollment APIs are added.
-     */
     @GetMapping("/student/getClass/{courseId}")
     public ResponseEntity<ApiListResponse<Map<String, Object>>> getStudentsForClass(@PathVariable long courseId) {
         List<Map<String, Object>> empty = Collections.emptyList();

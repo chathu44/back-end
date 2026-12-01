@@ -3,6 +3,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.AttendanceDto;
 import com.bit.backend.services.AttendanceServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,10 +20,21 @@ public class AttendanceController {
     }
 
     @GetMapping("/attendance")
-    public ResponseEntity<ApiListResponse<AttendanceDto>> getAllAttendances() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(attendanceServiceI.getAllAttendances())
-        );
+    public ResponseEntity<ApiListResponse<AttendanceDto>> getAllAttendances(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(attendanceServiceI.getAllAttendances()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<AttendanceDto> result = attendanceServiceI.getAttendancesPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/attendance/{id}")

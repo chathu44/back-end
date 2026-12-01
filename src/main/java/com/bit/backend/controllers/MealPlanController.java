@@ -3,6 +3,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.MealPlanDto;
 import com.bit.backend.services.MealPlanServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,10 +20,21 @@ public class MealPlanController {
     }
 
     @GetMapping("/meal-plan")
-    public ResponseEntity<ApiListResponse<MealPlanDto>> getAllMealPlans() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(mealPlanServiceI.getAllMealPlans())
-        );
+    public ResponseEntity<ApiListResponse<MealPlanDto>> getAllMealPlans(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(mealPlanServiceI.getAllMealPlans()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<MealPlanDto> result = mealPlanServiceI.getMealPlansPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/meal-plan/{id}")

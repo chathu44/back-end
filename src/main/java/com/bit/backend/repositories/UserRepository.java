@@ -13,9 +13,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
 
     Optional<UserEntity> findByLogin(String login);
 
-    /**
-     * Returns privilege (auth) IDs for a user from active privilege groups only.
-     */
     @Query(nativeQuery = true, value = """
             SELECT DISTINCT aga.auth_id
             FROM auth_group_users agu

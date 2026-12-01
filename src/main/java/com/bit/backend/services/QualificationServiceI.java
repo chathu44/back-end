@@ -6,8 +6,12 @@ import java.util.List;
 
 public interface QualificationServiceI {
     List<QualificationDto> getAllQualifications();
+
     QualificationDto getQualificationById(long id);
+
     QualificationDto addQualification(QualificationDto qualificationDto);
+
     QualificationDto updateQualification(long id, QualificationDto qualificationDto);
+
     QualificationDto deleteQualification(long id);
 }

@@ -3,10 +3,12 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.IncidentDto;
 import com.bit.backend.services.IncidentServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+
 
 @RestController
 @RequestMapping("/api/v1")
@@ -19,10 +21,21 @@ public class IncidentController {
     }
 
     @GetMapping("/incident")
-    public ResponseEntity<ApiListResponse<IncidentDto>> getAllIncidents() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(incidentServiceI.getAllIncidents())
-        );
+    public ResponseEntity<ApiListResponse<IncidentDto>> getAllIncidents(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(incidentServiceI.getAllIncidents()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<IncidentDto> result = incidentServiceI.getIncidentsPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/incident/{id}")

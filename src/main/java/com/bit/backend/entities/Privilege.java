@@ -6,20 +6,18 @@ import jakarta.persistence.*;
 @Table(name = "system_authentications")
 public class Privilege extends AuditableEntity {
 
-    public Privilege() {}
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(name = "auth_description", nullable = false, length = 255)
     private String authDescription;
-
     @Column(name = "assigned", columnDefinition = "INT DEFAULT 0")
     private int assigned;
-
     @Column(name = "auth_id", unique = true)
     private int authId;
+
+    public Privilege() {
+    }
 
     public Long getId() {
         return id;

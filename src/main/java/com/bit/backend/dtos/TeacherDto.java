@@ -53,7 +53,6 @@ public class TeacherDto {
         this.qualification = qualification;
     }
 
-    /** Frontend sends course as courseName string or as { id, courseName }. */
     @JsonSetter("course")
     public void setCourseFromJson(JsonNode node) {
         if (node == null || node.isNull()) {
@@ -85,7 +84,6 @@ public class TeacherDto {
         }
     }
 
-    /** Frontend sends qualification as id string/number or as { id, qualificationName }. */
     @JsonSetter("qualification")
     public void setQualificationFromJson(JsonNode node) {
         if (node == null || node.isNull()) {

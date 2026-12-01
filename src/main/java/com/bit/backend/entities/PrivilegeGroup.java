@@ -6,7 +6,18 @@ import jakarta.persistence.*;
 @Table(name = "auth_groups")
 public class PrivilegeGroup extends AuditableEntity {
 
-    public PrivilegeGroup() {}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name = "group_name", nullable = false, length = 100)
+    private String groupName;
+    @Column(name = "group_description", length = 255)
+    private String groupDescription;
+    @Column(name = "status", columnDefinition = "INT DEFAULT 1")
+    private int status;
+
+    public PrivilegeGroup() {
+    }
 
     public PrivilegeGroup(Long id, String groupName, String groupDescription, int status) {
         this.id = id;
@@ -14,19 +25,6 @@ public class PrivilegeGroup extends AuditableEntity {
         this.groupDescription = groupDescription;
         this.status = status;
     }
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(name = "group_name", nullable = false, length = 100)
-    private String groupName;
-
-    @Column(name = "group_description", length = 255)
-    private String groupDescription;
-
-    @Column(name = "status", columnDefinition = "INT DEFAULT 1")
-    private int status;
 
     public Long getId() {
         return id;

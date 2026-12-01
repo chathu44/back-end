@@ -25,14 +25,13 @@ public class UserAuthProvider {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    @Value("${security.jwt.token.secret-key:change-me-in-application-properties}")
+    private String secretKey;
 
     public UserAuthProvider(UserRepository userRepository, UserMapper userMapper) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
     }
-
-    @Value("${security.jwt.token.secret-key:change-me-in-application-properties}")
-    private String secretKey;
 
     @PostConstruct
     protected void init() {
@@ -41,7 +40,7 @@ public class UserAuthProvider {
 
     public String createToken(UserDto userDto) {
         Date now = new Date();
-        Date validity = new Date(now.getTime() + 86_400_000L); // 24 hours
+        Date validity = new Date(now.getTime() + 86_400_000L);
 
         return JWT.create()
                 .withIssuer(userDto.getLogin())

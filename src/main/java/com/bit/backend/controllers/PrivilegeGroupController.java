@@ -1,12 +1,13 @@
 package com.bit.backend.controllers;
 
+import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.PrivilegeGroupDto;
 import com.bit.backend.services.PrivilegeGroupServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
-import java.util.List;
 
 @RestController
 public class PrivilegeGroupController {
@@ -18,8 +19,21 @@ public class PrivilegeGroupController {
     }
 
     @GetMapping("/privilege-groups")
-    public ResponseEntity<List<PrivilegeGroupDto>> getPrivilegeGroups() {
-        return ResponseEntity.ok(privilegeGroupServiceI.getPrivilegeGroups());
+    public ResponseEntity<ApiListResponse<PrivilegeGroupDto>> getPrivilegeGroups(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(privilegeGroupServiceI.getPrivilegeGroups()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<PrivilegeGroupDto> result = privilegeGroupServiceI.getPrivilegeGroupsPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @PostMapping("/privilege-groups")
@@ -35,7 +49,6 @@ public class PrivilegeGroupController {
         return ResponseEntity.ok(privilegeGroupServiceI.updatePrivilegeGroup(id, privilegeGroupDto));
     }
 
-    /** Soft-delete: sets status = 0 so the group no longer grants privileges. */
     @DeleteMapping("/privilege-groups/{id}")
     public ResponseEntity<PrivilegeGroupDto> deletePrivilegeGroup(@PathVariable long id) {
         return ResponseEntity.ok(privilegeGroupServiceI.deletePrivilegeGroup(id));

@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface StatusRepository extends JpaRepository<StatusEntity, Long> {
     Optional<StatusEntity> findByName(String name);
+
+    Optional<StatusEntity> findByNameIgnoreCase(String name);
 }

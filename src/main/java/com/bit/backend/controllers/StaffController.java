@@ -3,6 +3,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.StaffDto;
 import com.bit.backend.services.StaffServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,10 +20,21 @@ public class StaffController {
     }
 
     @GetMapping("/staff")
-    public ResponseEntity<ApiListResponse<StaffDto>> getAllStaff() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(staffServiceI.getAllStaff())
-        );
+    public ResponseEntity<ApiListResponse<StaffDto>> getAllStaff(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(staffServiceI.getAllStaff()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<StaffDto> result = staffServiceI.getStaffPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/staff/{id}")

@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface UserServiceI {
     UserDto login(CredentialsDto credentialsDto);
+
     UserDto register(SignUpDto signUpDto);
+
     List<Integer> getAuthIds(long userId);
 }

@@ -47,43 +47,83 @@ public class EnrollmentEntity extends AuditableEntity {
     public EnrollmentEntity() {
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getEnrollmentCode() { return enrollmentCode; }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getEnrollmentCode() {
+        return enrollmentCode;
+    }
+
     public void setEnrollmentCode(String enrollmentCode) {
         this.enrollmentCode = enrollmentCode;
     }
 
-    public LocalDate getEnrollDate() { return enrollDate; }
+    public LocalDate getEnrollDate() {
+        return enrollDate;
+    }
+
     public void setEnrollDate(LocalDate enrollDate) {
         this.enrollDate = enrollDate;
     }
 
-    public LocalDate getStartDate() { return startDate; }
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
     public void setStartDate(LocalDate startDate) {
         this.startDate = startDate;
     }
 
-    public LocalDate getEndDate() { return endDate; }
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
     }
 
-    public ChildEntity getChild() { return child; }
-    public void setChild(ChildEntity child) { this.child = child; }
+    public ChildEntity getChild() {
+        return child;
+    }
 
-    public ParentEntity getParent() { return parent; }
-    public void setParent(ParentEntity parent) { this.parent = parent; }
+    public void setChild(ChildEntity child) {
+        this.child = child;
+    }
 
-    public ProgramEntity getProgram() { return program; }
-    public void setProgram(ProgramEntity program) { this.program = program; }
+    public ParentEntity getParent() {
+        return parent;
+    }
 
-    public ClassroomEntity getClassroom() { return classroom; }
+    public void setParent(ParentEntity parent) {
+        this.parent = parent;
+    }
+
+    public ProgramEntity getProgram() {
+        return program;
+    }
+
+    public void setProgram(ProgramEntity program) {
+        this.program = program;
+    }
+
+    public ClassroomEntity getClassroom() {
+        return classroom;
+    }
+
     public void setClassroom(ClassroomEntity classroom) {
         this.classroom = classroom;
     }
 
-    public StatusEntity getStatus() { return status; }
-    public void setStatus(StatusEntity status) { this.status = status; }
+    public StatusEntity getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusEntity status) {
+        this.status = status;
+    }
 }

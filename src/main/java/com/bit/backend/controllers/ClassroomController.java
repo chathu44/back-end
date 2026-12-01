@@ -3,6 +3,7 @@ package com.bit.backend.controllers;
 import com.bit.backend.dtos.ApiListResponse;
 import com.bit.backend.dtos.ClassroomDto;
 import com.bit.backend.services.ClassroomServiceI;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,10 +20,21 @@ public class ClassroomController {
     }
 
     @GetMapping("/classroom")
-    public ResponseEntity<ApiListResponse<ClassroomDto>> getAllClassrooms() {
-        return ResponseEntity.ok(
-                ApiListResponse.of(classroomServiceI.getAllClassrooms())
-        );
+    public ResponseEntity<ApiListResponse<ClassroomDto>> getAllClassrooms(
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size) {
+        if (page == null && size == null) {
+            return ResponseEntity.ok(ApiListResponse.of(classroomServiceI.getAllClassrooms()));
+        }
+        int pageNo = page == null ? 0 : page;
+        int pageSize = size == null ? 5 : size;
+        Page<ClassroomDto> result = classroomServiceI.getClassroomsPage(pageNo, pageSize);
+        return ResponseEntity.ok(ApiListResponse.ofPage(
+                result.getContent(),
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages()));
     }
 
     @GetMapping("/classroom/{id}")
